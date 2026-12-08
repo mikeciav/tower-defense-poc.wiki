@@ -11,7 +11,9 @@ Keys are stored in a **keystore**, aka a password-protected file of keys and cer
 There are two kinds of key to know about:
 
 - **Debug key** - a throwaway key every Android developer has at `~/.android/debug.keystore`, with the well-known password `android`. Fine for installing on your own phone, never for publishing.
-- **Release key** - a private key you create once and guard carefully. Every Play Store update has to be signed with the same release key.
+- **Release key** - a private key you create once and guard carefully. Apps installed straight from an APK (like this game, for now) can only be updated by an APK signed with that same key.
+
+Note that the Play Store works a little differently. It takes an **AAB**, aka Android App Bundle, instead of an APK, and uses **Play App Signing**: Google holds the key that signs what users actually install, and you sign your uploads with a separate **upload key**. If an upload key is lost, Play Console support can reset it.
 
 ## How this project uses it
 
@@ -35,7 +37,7 @@ During `make android`, Godot calls the Android SDK's `apksigner` tool, which run
 ## Gotchas
 
 - **Please don't commit keystores** or their passwords, since anyone with a release key can publish updates as you. Godot keeps export passwords in `.godot/export_credentials.cfg`, which is git-ignored for exactly this reason.
-- **Losing the release key means losing the app.** Once there's a release key, back it up somewhere safe. Without it, existing installs can't be updated.
+- **Losing a self-managed release key means losing updates.** For APKs shared outside the Play Store, the release key is the only way to ship an update that installs over the old version, so back it up somewhere safe. On the Play Store, Play App Signing makes a lost upload key recoverable.
 - **Debug and release builds can't update each other.** They're signed with different keys, so switching between them on one phone means uninstalling first.
 - **Java warnings are harmless.** With Java 25, `apksigner` prints `WARNING: A restricted method in java.lang.System has been called`. That's Java being cautious, not a signing problem.
 

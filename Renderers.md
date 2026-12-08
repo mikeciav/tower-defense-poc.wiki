@@ -6,9 +6,9 @@ A renderer is the part of Godot that turns the scene into pixels on screen. Godo
 
 Godot 4 has three renderers:
 
-- **Forward+** - the most advanced. Built on Vulkan, aimed at desktop 3D games with lots of lights and effects.
-- **Mobile** - also Vulkan, tuned for phones, but still focused on 3D features.
-- **Compatibility** - built on OpenGL ES 3, aka the older, widely supported graphics API. It has fewer fancy 3D features, but runs on almost any device and starts up quickly.
+- **Forward+** - the most advanced. Runs on modern graphics APIs (Vulkan, Direct3D 12 or Metal), aimed at desktop 3D games with lots of lights and effects.
+- **Mobile** - uses the same modern APIs, tuned for phones, but still focused on 3D features.
+- **Compatibility** - built on OpenGL (OpenGL ES 3 on phones, OpenGL 3.3 on desktop, WebGL 2 on the web), aka the older, widely supported graphics APIs. It has fewer fancy 3D features, but runs on almost any device and starts up quickly.
 
 For a 2D game, the fancy 3D features of the other two go unused, so Compatibility gives up nothing that matters here.
 

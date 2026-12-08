@@ -1,6 +1,6 @@
 # Deploying with adb
 
-Once there's an APK, it has to get onto the phone. This page covers `adb`, the tool that installs and launches the game over USB, and a trap that put the app somewhere it didn't belong.
+Once there's an APK, it has to get onto the phone. This page covers `adb`, the tool that installs and launches the game over USB, and a trap that can install the app into a Work profile on phones that have one.
 
 ## What it is
 

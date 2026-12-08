@@ -16,7 +16,7 @@ Each test follows the same shape. Here's the start of the main scene test:
 extends SceneTree
 
 func _initialize() -> void:
-	_run.call_deferred()          # wait one frame so the tree is fully set up
+	_run.call_deferred()          # run once startup finishes and the tree is set up
 
 func _run() -> void:
 	var main: Control = load("res://scenes/main.tscn").instantiate()

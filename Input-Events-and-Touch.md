@@ -4,7 +4,7 @@ Every click, key press and finger touch reaches your code as an input event. Thi
 
 ## What it is
 
-Godot turns raw input into `InputEvent` objects. Each kind of input has its own subclass, such as `InputEventMouseButton`, `InputEventKey` and `InputEventScreenTouch`. Each event is handed to the scene tree in three stages, and any stage can mark it as handled to stop it going further:
+Godot turns raw input into `InputEvent` objects. Each kind of input has its own subclass, such as `InputEventMouseButton`, `InputEventKey` and `InputEventScreenTouch`. For mouse and touch events, each event is handed to the scene tree in three stages, and any stage can mark it as handled to stop it going further. (Keyboard and controller events have a couple of extra stages in the middle, covered in the Godot docs below.)
 
 1. **`_input(event)`** - every node gets a first look. Good for global shortcuts.
 2. **`_gui_input(event)`** - the `Control` under the pointer gets it, subject to its `mouse_filter`. See [UI controls and layout](UI-Controls-and-Layout).

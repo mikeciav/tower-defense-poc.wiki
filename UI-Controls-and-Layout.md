@@ -8,7 +8,7 @@ Menus, labels, buttons and HUDs in Godot are built from `Control` nodes. This pa
 
 - **Anchors** pin a control's edges to a fraction of its parent - 0 is the left/top edge and 1 is the right/bottom edge. Anchoring all four edges to 0 and 1 makes a control fill its parent, so it stretches with the screen. This is similar to constraints in a mobile layout, or `width: 100%` in CSS.
 - **Containers** arrange their children for you. A `VBoxContainer` stacks children vertically, an `HBoxContainer` lines them up horizontally, and so on - like a flexbox.
-- **`mouse_filter`** decides what a control does with mouse and touch events that land on it: **Stop** (handle it and don't let anything else see it), **Pass** (handle it, then let the parent see it too), or **Ignore** (act like it isn't there).
+- **`mouse_filter`** decides what a control does with mouse and touch events that land on it: **Stop** (handle it and don't let anything else see it), **Pass** (handle it, and if this control doesn't accept it, let it bubble up to the parent), or **Ignore** (act like it isn't there).
 
 ## How this project uses it
 

@@ -13,7 +13,7 @@ An export needs four things to work:
 - **Export templates** that exactly match the Godot version (4.7.2 here).
 - **An export preset** - the saved settings for one platform, stored in `export_presets.cfg`.
 - **The Android SDK and a JDK**, so Godot can sign the APK. See [App signing and keystores](App-Signing-and-Keystores).
-- **A project icon,** since Android needs one for the home screen.
+- **A project icon.** Strictly speaking, Godot falls back to its default icon if there isn't one, but it logs an error, and this project's test wrapper treats any error as a failure.
 
 ## How this project uses it
 
@@ -41,7 +41,7 @@ The test files, tools and docs are left out of the APK with `exclude_filter`, si
 
 ## Gotchas
 
-- **A missing icon blocks the export.** Godot logs `ERROR: No project icon specified`, and the test wrapper treats that as a failure. A placeholder `icon.svg` fixes it.
+- **A missing icon fails this project's export.** Godot itself only logs `ERROR: No project icon specified` and carries on with its default icon, but the test wrapper fails on any `ERROR:` line. A placeholder `icon.svg` fixes it, and gives the app a recognizable icon too.
 - **Templates must match exactly.** Templates for 4.7.1 won't work with a 4.7.2 editor. After upgrading Godot, don't forget to download new templates.
 - **"Gradle build" is a different mode.** Turning on `use_gradle_build` compiles the Android app from source, which is needed later for plugins like ads or in-app purchases. It brings in Gradle and has stricter JDK requirements, so it's off until something needs it.
 - **Unique name is forever.** `package/unique_name` is the app's identity on Android and on the Play Store. Changing it later makes Android treat it as a completely different app.

@@ -23,7 +23,7 @@ The project file sets the game's name, starting scene and icon:
 config/name="Tower Defense POC"
 run/main_scene="res://scenes/main.tscn"   # the scene the game opens on
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"              # required for Android export
+config/icon="res://icon.svg"              # the app icon; exports log an error without one
 ```
 
 ([project.godot, lines 5-8](https://github.com/mikeciav/tower-defense-poc/blob/9d32c9cfb0a33d4b8bab16559f3fc622eb8f2fbc/project.godot#L5-L8))
@@ -32,7 +32,7 @@ The rest of the file covers screen settings ([Resolution, stretch and orientatio
 
 ## Gotchas
 
-- **An icon is required to export.** Without `config/icon`, the Android export logs an error. A placeholder `icon.svg` was added for exactly this reason. See [Exporting to Android](Exporting-to-Android) for more info.
+- **Set an icon before exporting.** Without `config/icon`, the Android export logs an error and falls back to Godot's default icon. This project treats that error as a failure, so a placeholder `icon.svg` was added. See [Exporting to Android](Exporting-to-Android) for more info.
 - **Godot rewrites `project.godot` when you save settings in the editor.** That's expected. Commit the change like any other.
 - **Don't forget to commit the `.uid` files.** If they go missing, Godot regenerates them with new IDs and links between files can break.
 

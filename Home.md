@@ -1,6 +1,6 @@
 # Tower Defense POC knowledge base
 
-This wiki explains the concepts behind the tower defense game in this repo - game development ideas, how Godot works, and how the game gets onto a phone. Every page is written while the feature that uses it is being built, so it covers the reasoning and the gotchas, not just the definition.
+This wiki explains the concepts behind the tower defense game in this repo - game development ideas, how Godot works, and how the game gets onto a phone. Pages are written while the features that use them are being built, so they cover the reasoning and the gotchas, not just the definitions.
 
 ## How to read it
 
