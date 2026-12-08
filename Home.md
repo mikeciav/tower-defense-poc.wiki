@@ -19,3 +19,7 @@ Each page follows the same four sections:
 4. **Related** - other pages worth reading next.
 
 Note that code links point at a specific commit, not the latest version of a file. That way the code you're looking at always matches the explanation, even after the file changes.
+
+## Where to start
+
+Start with [Game engines and Godot](Game-Engines-and-Godot) and follow the sidebar from there.
