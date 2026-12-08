@@ -36,7 +36,7 @@ for node in [main, main.get_node("VBox"), title, counter]:
 
 ## Gotchas
 
-- **The default `mouse_filter` can swallow taps.** Important note: a full-screen `Control` defaults to **Stop**, so it eats every click and touch before `_unhandled_input` ever sees them. The tap counter would never count. Setting every control to **Ignore** lets taps fall through to the script. See [Input events and touch](Input-Events-and-Touch) for the full path an event takes.
+- **The default `mouse_filter` can swallow taps.** Important note: each node type has its own default. A plain `Control` defaults to **Stop**, a container like `VBoxContainer` defaults to **Pass**, and a `Label` defaults to **Ignore**. In this scene, the culprit is the root `Main` node: it's a full-screen `Control`, so it would eat every click and touch before `_unhandled_input` ever saw them, and the tap counter would never count. Every control is set to **Ignore** anyway, so the behavior doesn't depend on remembering each default. See [Input events and touch](Input-Events-and-Touch) for the full path an event takes.
 - **Use Stop on purpose later.** Once the game has real buttons, those buttons *should* stop the event - otherwise tapping "Build tower" would also count as tapping the map underneath it.
 
 ## Related
