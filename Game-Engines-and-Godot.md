@@ -35,5 +35,6 @@ config/features=PackedStringArray("4.7", "GL Compatibility")  # engine version +
 
 - [Godot projects](Godot-Projects) - what's inside a Godot project folder
 - [Scenes and nodes](Scenes-and-Nodes) - the building blocks of every Godot game
+- [Frame time and fixed steps](Frame-Time-and-Fixed-Steps) - a closer look at the game loop
 - [Renderers](Renderers) - how Godot draws frames, and which renderer this project uses
 - [Godot docs: Introduction](https://docs.godotengine.org/en/stable/about/introduction.html)

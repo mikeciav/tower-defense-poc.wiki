@@ -5,6 +5,7 @@
 - [Godot projects](Godot-Projects)
 - [Scenes and nodes](Scenes-and-Nodes)
 - [GDScript basics](GDScript-Basics)
+- [Signals](Signals)
 - [UI controls and layout](UI-Controls-and-Layout)
 
 ### Input
@@ -13,6 +14,12 @@
 ### Screens and display
 - [Resolution, stretch and orientation](Resolution-Stretch-and-Orientation)
 - [Renderers](Renderers)
+
+### How the game works
+- [Separating rules from visuals](Separating-Rules-from-Visuals)
+- [Frame time and fixed steps](Frame-Time-and-Fixed-Steps)
+- [Grids and pathfinding](Grids-and-Pathfinding)
+- [Mazing](Mazing)
 
 ### Testing
 - [Headless testing](Headless-Testing)

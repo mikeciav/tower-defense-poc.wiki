@@ -1,6 +1,6 @@
 # UI controls and layout
 
-Menus, labels, buttons and HUDs in Godot are built from `Control` nodes. This page covers how they're positioned on screen, and the one setting that quietly decides whether they swallow your taps.
+Menus, labels, buttons and HUDs in Godot are built from `Control` nodes. This page covers how they're positioned on screen, and the one setting that quietly decides which of them gets your taps.
 
 ## What it is
 
@@ -12,36 +12,43 @@ Menus, labels, buttons and HUDs in Godot are built from `Control` nodes. This pa
 
 ## How this project uses it
 
-The root `Main` node and the `VBox` container are anchored to fill the whole screen, and the container centers its labels:
+The game screen is a stack of three rows inside a margin. Containers do all of the positioning:
 
-```ini
-[node name="VBox" type="VBoxContainer" parent="."]
-anchor_right = 1.0     # right edge pinned to parent's right edge
-anchor_bottom = 1.0    # bottom edge pinned to parent's bottom edge
-mouse_filter = 2       # 2 = Ignore
-alignment = 1          # 1 = center the children
+```text
+Margins (MarginContainer)        # keeps everything away from the screen edges
+└── Layout (VBoxContainer)       # stacks the three rows
+    ├── Hud (HBoxContainer)      # wave, lives and coins, side by side
+    ├── BoardArea (CenterContainer)   # takes all the leftover height
+    │   └── BoardView
+    └── StartArea (CenterContainer)   # fixed height, even when the button is hidden
+        └── StartButton
 ```
 
-([scenes/main.tscn, lines 15-23](https://github.com/mikeciav/tower-defense-poc/blob/9d32c9cfb0a33d4b8bab16559f3fc622eb8f2fbc/scenes/main.tscn#L15-L23))
+([scenes/game_screen.tscn](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scenes/game_screen.tscn#L17-L45))
 
-Every control in the scene - `Main`, `VBox`, `Title` and `TapCount` - is set to `mouse_filter = 2` (Ignore). The test checks this for each of them:
+The tower menu is different. It's anchored to fill the whole screen and drawn on top of everything, but only its small panel is visible. With the default `mouse_filter` of **Stop**, it catches every tap that misses the panel, and closes itself:
 
 ```gdscript
-for node in [main, main.get_node("VBox"), title, counter]:
-	_expect((node as Control).mouse_filter == Control.MOUSE_FILTER_IGNORE,
-		"%s must ignore mouse so taps reach _unhandled_input" % node.name)
+func _gui_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click and not click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		close()
 ```
 
-([tests/test_main.gd, lines 36-38](https://github.com/mikeciav/tower-defense-poc/blob/9d32c9cfb0a33d4b8bab16559f3fc622eb8f2fbc/tests/test_main.gd#L36-L38))
+([scripts/tower_menu.gd, lines 33-38](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/tower_menu.gd#L33-L38))
+
+That's why tapping outside the menu never builds a tower or starts a wave by accident. The panel itself is placed by code, above the tapped tile or below it, and kept on screen with `clampf` ([scripts/tower_menu.gd, lines 46-55](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/tower_menu.gd#L46-L55)).
 
 ## Gotchas
 
-- **The default `mouse_filter` can swallow taps.** Important note: each node type has its own default. A plain `Control` defaults to **Stop**, a container like `VBoxContainer` defaults to **Pass**, and a `Label` defaults to **Ignore**. In this scene, the culprit is the root `Main` node: it's a full-screen `Control`, so it would eat every click and touch before `_unhandled_input` ever saw them, and the tap counter would never count. Every control is set to **Ignore** anyway, so the behavior doesn't depend on remembering each default. See [Input events and touch](Input-Events-and-Touch) for the full path an event takes.
-- **Use Stop on purpose later.** Once the game has real buttons, those buttons *should* stop the event - otherwise tapping "Build tower" would also count as tapping the map underneath it.
+- **An invisible control can swallow taps.** Important note: each node type has its own default `mouse_filter`. A plain `Control` defaults to **Stop**, a container like `VBoxContainer` defaults to **Pass**, and a `Label` defaults to **Ignore**. If something can't be tapped, look for a `Control` on top of it. Calling `hide()` solves it, since hidden controls don't get any events.
+- **Hiding a control in a container moves the others.** The start button disappears during a wave, and without `StartArea` holding its space, the board would jump down each time.
+- **Phones have holes in the screen.** The camera cutout can cover part of the UI. On a phone, the game asks for the safe area and adds that much margin. It adds the same amount at both ends, since turning the phone upside down moves the cutout to the other end ([scripts/game_screen.gd, lines 32-38](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/game_screen.gd#L32-L38)).
 
 ## Related
 
 - [Scenes and nodes](Scenes-and-Nodes) - where these controls live
+- [Signals](Signals) - reacting to a button press
 - [Input events and touch](Input-Events-and-Touch) - why `mouse_filter` affects input
 - [Resolution, stretch and orientation](Resolution-Stretch-and-Orientation) - how the screen these anchors fill gets sized
 - [Godot docs: Size and anchors](https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html)

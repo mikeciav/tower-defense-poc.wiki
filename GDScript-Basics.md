@@ -4,56 +4,63 @@ GDScript is Godot's built-in scripting language. It looks a lot like Python, wit
 
 ## What it is
 
-A GDScript file (`.gd`) is a class. It's attached to a node, and it **extends** that node's type, so the script can use everything the node already does. Indentation defines blocks, like Python, and tabs are the convention.
+A GDScript file (`.gd`) is a class. Most scripts are attached to a node and **extend** that node's type, so the script can use everything the node already does. A script can also be a plain class that has nothing to do with nodes. Indentation defines blocks, like Python, and tabs are the convention.
 
-The script needs four pieces to do anything useful:
+There are four pieces you'll see in almost every script:
 
-- **`extends`** - the node type this script builds on, aka its superclass.
+- **`extends`** - the type this script builds on, aka its superclass.
 - **Variables** - `var name: Type = value`. The `: Type` part is optional, but it catches mistakes early, so this project always uses it.
 - **Functions** - `func name(arg: Type) -> ReturnType:`.
-- **Callbacks** - functions with a leading underscore, like `_ready()` or `_unhandled_input()`, that the engine calls for you at the right time. This is the "engine calls you" idea from [Game engines and Godot](Game-Engines-and-Godot).
+- **Callbacks** - functions with a leading underscore, like `_ready()` or `_process()`, that the engine calls for you at the right time. This is the "engine calls you" idea from [Game engines and Godot](Game-Engines-and-Godot).
 
 ## How this project uses it
 
-Here's the whole game script, `scripts/main.gd`:
+Here's most of `scripts/main.gd`, which switches between the home screen and a game:
 
 ```gdscript
-extends Control                     # this script is a Control node
+extends Control                          # this script is a Control node
 
-var tap_count: int = 0
+const GAME_SCREEN := preload("res://scenes/game_screen.tscn")
 
-@onready var _tap_label: Label = $VBox/TapCount   # found once the scene is ready
+var config := GameConfig.new()
+var game_screen: GameScreen              # null while on the home screen
 
-
-func _unhandled_input(event: InputEvent) -> void:  # engine calls this for input
-	var click := event as InputEventMouseButton     # cast; null if it's another type
-	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		register_tap()
+@onready var home: HomeScreen = $HomeScreen   # found once the scene is ready
 
 
-func register_tap() -> void:
-	tap_count += 1
-	_tap_label.text = "Taps: %d" % tap_count       # % works like String.format
+func _ready() -> void:                   # the engine calls this once, at the start
+	home.play_pressed.connect(_start_game)
+
+
+func _on_game_finished(won: bool) -> void:
+	game_screen.queue_free()
+	game_screen = null
+	home.show_result("You won!" if won else "You lost")   # like won ? a : b
+	home.show()
 ```
 
-([scripts/main.gd](https://github.com/mikeciav/tower-defense-poc/blob/9d32c9cfb0a33d4b8bab16559f3fc622eb8f2fbc/scripts/main.gd#L1-L18))
+([scripts/main.gd](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/main.gd#L1-L39))
 
 A few pieces of syntax are worth calling out:
 
-- **`$VBox/TapCount`** is shorthand for `get_node("VBox/TapCount")` - it looks up a child node by its path in the scene tree. See [Scenes and nodes](Scenes-and-Nodes).
-- **`@onready`** delays setting the variable until the node and its children are in the tree. Without it, `$VBox/TapCount` would run too early and come back `null`.
-- **`event as InputEventMouseButton`** is a safe cast. If `event` is some other kind of input, `click` is `null`, and the `if` skips it.
+- **`$HomeScreen`** is shorthand for `get_node("HomeScreen")` - it looks up a child node by its path. `%WaveLabel` is similar, but finds a uniquely named node anywhere in the scene. See [Scenes and nodes](Scenes-and-Nodes).
+- **`@onready`** delays setting the variable until the node and its children are in the tree.
 - **`:=`** declares a variable and infers its type from the right-hand side, a bit like `var` in Java.
-- **A leading underscore** on a name you define (like `_tap_label`) is just a convention for "private".
+- **`class_name GameScreen`** at the top of a file gives the class a name that every other script can use. There are no imports.
+- **`preload`** loads a file when the script itself is loaded, so there's no delay when it's needed.
+- **`"Lives %d" % game.lives`** fills in a string, like `String.format`.
+- **A leading underscore** on a name you define (like `_start_game`) is just a convention for "private".
 
 ## Gotchas
 
-- **`@onready` matters.** Note that a plain `var _tap_label = $VBox/TapCount` runs when the script object is created, before the children exist, so it ends up `null`.
+- **`@onready` matters.** Note that a plain `var home = $HomeScreen` runs when the script object is created, before the children exist, so it ends up `null`.
+- **`and` and `or` stop early,** like `&&` and `||` in Java. `if click and click.pressed` is safe even when `click` is `null`.
 - **Tabs, not spaces.** Mixing them gives a parse error. Godot's editor uses tabs by default.
 
 ## Related
 
 - [Scenes and nodes](Scenes-and-Nodes) - what scripts attach to
-- [Input events and touch](Input-Events-and-Touch) - what `_unhandled_input` receives
+- [Signals](Signals) - the `.connect()` calls above
+- [Input events and touch](Input-Events-and-Touch) - scripts that react to taps
 - [Headless testing](Headless-Testing) - scripts that extend `SceneTree` instead of a node
 - [Godot docs: GDScript reference](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)
