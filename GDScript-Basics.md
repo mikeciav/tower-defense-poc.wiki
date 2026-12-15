@@ -63,4 +63,5 @@ A few pieces of syntax are worth calling out:
 - [Signals](Signals) - the `.connect()` calls above
 - [Input events and touch](Input-Events-and-Touch) - scripts that react to taps
 - [Headless testing](Headless-Testing) - scripts that extend `SceneTree` instead of a node
+- [Tower types and composition](Tower-Types-and-Composition) - what happens without a shared type
 - [Godot docs: GDScript reference](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)

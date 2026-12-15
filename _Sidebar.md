@@ -22,6 +22,7 @@
 - [Mazing](Mazing)
 - [Creep types and balancing](Creep-Types-and-Balancing)
 - [Upgrading and selling towers](Upgrading-and-Selling-Towers)
+- [Tower types and composition](Tower-Types-and-Composition)
 
 ### Testing
 - [Headless testing](Headless-Testing)

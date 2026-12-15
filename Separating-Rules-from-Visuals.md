@@ -24,7 +24,9 @@ scripts/rules/        # the rules: no nodes, no taps, no drawing
 ├── game.gd           # coins, lives, waves, combat
 ├── creep.gd
 ├── creep_type.gd     # health and speed of one kind of creep
-└── tower.gd
+├── tower_type.gd     # name, range and levels of one kind of tower
+├── towers/           # one class per tower type
+└── attacks/          # how towers hit creeps, shared between types
 scripts/              # the visuals: screens, menu, drawing, taps
 ```
 
@@ -58,3 +60,4 @@ At this point you can change a rule and check it without ever looking at the gam
 - [Headless testing](Headless-Testing) - testing the rules without a window
 - [Scenes and nodes](Scenes-and-Nodes) - the visual half
 - [Creep types and balancing](Creep-Types-and-Balancing) - creeps described as data
+- [Tower types and composition](Tower-Types-and-Composition) - how tower classes are organized
