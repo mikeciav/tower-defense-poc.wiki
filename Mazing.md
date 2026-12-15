@@ -29,7 +29,7 @@ func can_build(tile: Vector2i) -> bool:
 
 ([scripts/rules/board.gd, lines 37-47](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/rules/board.gd#L37-L47))
 
-Note the shortcut in the middle. If a tile isn't on the creeps' current route, building there can't block that route, so there's no need to search. That cuts about a hundred searches down to a dozen or so.
+Note the shortcut in the middle. If a tile isn't on the creeps' current route, building there can't block that route, so there's no need to search. That cuts nearly two hundred searches down to a dozen or two.
 
 `BoardView` asks this question for each tile on the route whenever something changes, and draws the blocked ones in grey ([scripts/board_view.gd, lines 70-77](https://github.com/mikeciav/tower-defense-poc/blob/6cc6cc53506797b6fafcb6ffba346274acabf571/scripts/board_view.gd#L70-L77)).
 

@@ -31,6 +31,8 @@ Portrait suits this game because the creeps walk from top to bottom, which fits 
 ## Gotchas
 
 - **`expand` means the edges move.** On a phone that's taller than 16:9, the visible area is taller than 1280. Important note: anything pinned to "y = 1280" won't be at the bottom edge. Anchor UI to the screen edges or use containers instead, as covered in [UI controls and layout](UI-Controls-and-Layout).
+- **Fitting a grid to the width means picking the column count, not just the square size.** The board is 11 squares of 64 pixels, 704 wide on a 720-wide design, so it runs nearly edge to edge. A 9-column board of 68-pixel squares left an empty strip down each side, and making 9 columns fill the width would have meant 80-pixel squares, bigger rather than smaller. The board also has to fit a 16:9 screen vertically: 17 rows of 64 plus the top bar and start button just squeeze into 1280 ([scripts/rules/game_config.gd](/scripts/rules/game_config.gd), [scripts/board_view.gd, line 8](/scripts/board_view.gd#L8)). A test checks that the board fits, clears the top bar and start button, and fills the width.
+- **Smaller squares are harder to tap.** Android recommends touch targets of about 48dp, roughly 7-9 mm. At 64 pixels on a typical phone, a square is a bit over 6 mm, which works because a tap only opens a menu with bigger buttons.
 - **Rotation lock wins.** With rotation lock on, the phone won't flip the game even with sensor portrait. That's the phone respecting the user's setting, not a bug.
 - **Orientation values are numbers.** `orientation=5` is sensor portrait and `4` is sensor landscape. Check the Godot docs before changing it, since the numbers aren't obvious.
 
