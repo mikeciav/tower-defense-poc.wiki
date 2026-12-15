@@ -49,4 +49,5 @@ Note that signals flow in one direction here. The screen calls functions on `Gam
 - [GDScript basics](GDScript-Basics) - the syntax used here
 - [UI controls and layout](UI-Controls-and-Layout) - buttons and their `pressed` signal
 - [Separating rules from visuals](Separating-Rules-from-Visuals) - the main reason this game leans on signals
+- [Upgrading and selling towers](Upgrading-and-Selling-Towers) - one menu, three signals
 - [Godot docs: Using signals](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html)

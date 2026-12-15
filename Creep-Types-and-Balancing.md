@@ -53,3 +53,4 @@ func _health_scale() -> float:
 - [Mazing](Mazing) - why longer routes pay off
 - [Separating rules from visuals](Separating-Rules-from-Visuals) - why the numbers live in one config file
 - [Headless testing](Headless-Testing) - how the balance tests run
+- [Upgrading and selling towers](Upgrading-and-Selling-Towers) - balancing the upgrade numbers

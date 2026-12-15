@@ -21,6 +21,7 @@
 - [Grids and pathfinding](Grids-and-Pathfinding)
 - [Mazing](Mazing)
 - [Creep types and balancing](Creep-Types-and-Balancing)
+- [Upgrading and selling towers](Upgrading-and-Selling-Towers)
 
 ### Testing
 - [Headless testing](Headless-Testing)
