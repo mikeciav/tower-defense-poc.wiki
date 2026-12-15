@@ -44,3 +44,4 @@ To see it in action, build a wall across the board with one gap. The gap turns g
 
 - [Grids and pathfinding](Grids-and-Pathfinding) - how the route is found
 - [Input events and touch](Input-Events-and-Touch) - how a tap becomes a tile
+- [Creep types and balancing](Creep-Types-and-Balancing) - tuning the numbers so mazes pay off

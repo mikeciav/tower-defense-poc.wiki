@@ -20,6 +20,7 @@
 - [Frame time and fixed steps](Frame-Time-and-Fixed-Steps)
 - [Grids and pathfinding](Grids-and-Pathfinding)
 - [Mazing](Mazing)
+- [Creep types and balancing](Creep-Types-and-Balancing)
 
 ### Testing
 - [Headless testing](Headless-Testing)
