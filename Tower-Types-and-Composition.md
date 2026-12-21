@@ -74,3 +74,4 @@ Tests check that every configured type has a class, a picture and an effect, so 
 - [Upgrading and selling towers](Upgrading-and-Selling-Towers) - the level numbers each tower type has
 - [GDScript basics](GDScript-Basics) - classes, `extends` and typed variables
 - [Tower attacks](Tower-Attacks) - what each attack class actually does
+- [Aura towers](Aura-Towers) - a tower class with no attack

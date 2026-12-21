@@ -79,6 +79,8 @@ Flipping the sign turns "most" into "least", so Weak is just Strong with a minus
 ## Related
 
 - [Tower types and composition](Tower-Types-and-Composition) - how each tower holds its attack
+- [Turrets and projectiles](Turrets-and-Projectiles) - how towers aim and how bombs fly
+- [Aura towers](Aura-Towers) - towers that make these attacks stronger
 - [Grids and pathfinding](Grids-and-Pathfinding) - positions in tile units, which all of this geometry uses
 - [Frame time and fixed steps](Frame-Time-and-Fixed-Steps) - why the laser counts time in steps
 - [Godot docs: Geometry2D](https://docs.godotengine.org/en/stable/classes/class_geometry2d.html)

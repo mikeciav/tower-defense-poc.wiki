@@ -50,3 +50,4 @@ Selling removes the tower from the board, so the route and the grey squares upda
 - [Mazing](Mazing) - where upgrades pay off
 - [Signals](Signals) - how the menu buttons reach the rules
 - [Tower types and composition](Tower-Types-and-Composition) - each tower type's levels and class
+- [Aura towers](Aura-Towers) - upgrades that widen a buff

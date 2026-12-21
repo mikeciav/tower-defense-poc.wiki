@@ -24,6 +24,8 @@
 - [Upgrading and selling towers](Upgrading-and-Selling-Towers)
 - [Tower types and composition](Tower-Types-and-Composition)
 - [Tower attacks](Tower-Attacks)
+- [Turrets and projectiles](Turrets-and-Projectiles)
+- [Aura towers](Aura-Towers)
 
 ### Testing
 - [Headless testing](Headless-Testing)

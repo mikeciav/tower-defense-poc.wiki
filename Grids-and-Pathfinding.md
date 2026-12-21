@@ -46,4 +46,5 @@ The route is just a list of tiles. A creep doesn't search for anything itself. I
 - [Mazing](Mazing) - how players use the route to their advantage
 - [Separating rules from visuals](Separating-Rules-from-Visuals) - why the board knows nothing about pixels
 - [Tower attacks](Tower-Attacks) - geometry in tile units
+- [Aura towers](Aura-Towers) - square distance on a grid
 - [Godot docs: AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html)

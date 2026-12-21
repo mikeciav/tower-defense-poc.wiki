@@ -61,3 +61,4 @@ At this point you can change a rule and check it without ever looking at the gam
 - [Scenes and nodes](Scenes-and-Nodes) - the visual half
 - [Creep types and balancing](Creep-Types-and-Balancing) - creeps described as data
 - [Tower types and composition](Tower-Types-and-Composition) - how tower classes are organized
+- [Turrets and projectiles](Turrets-and-Projectiles) - visual motion vs gameplay motion
