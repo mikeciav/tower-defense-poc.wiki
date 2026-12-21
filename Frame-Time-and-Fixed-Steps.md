@@ -49,4 +49,5 @@ Another big benefit is testing. `game.advance(60.0)` plays a full minute instant
 - [Game engines and Godot](Game-Engines-and-Godot) - the game loop that calls `_process`
 - [Separating rules from visuals](Separating-Rules-from-Visuals) - why the rules are handed time instead of reading a clock
 - [Headless testing](Headless-Testing) - tests that skip through time
+- [Tower attacks](Tower-Attacks) - the laser's ramp, counted in steps
 - [Godot docs: Idle and physics processing](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html)

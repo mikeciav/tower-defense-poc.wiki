@@ -23,6 +23,7 @@
 - [Creep types and balancing](Creep-Types-and-Balancing)
 - [Upgrading and selling towers](Upgrading-and-Selling-Towers)
 - [Tower types and composition](Tower-Types-and-Composition)
+- [Tower attacks](Tower-Attacks)
 
 ### Testing
 - [Headless testing](Headless-Testing)
