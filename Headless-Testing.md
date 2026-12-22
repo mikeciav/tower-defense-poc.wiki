@@ -66,4 +66,5 @@ The first two are why the wrapper, `tools/godot-headless.sh`, exists:
 - [Input events and touch](Input-Events-and-Touch) - what the tap tests check
 - [Scenes and nodes](Scenes-and-Nodes) - loading and instancing a scene
 - [Creep types and balancing](Creep-Types-and-Balancing) - tests that guard the difficulty
+- [Testing tools](Testing-Tools) - tools for testing by hand
 - [Godot docs: Command line tutorial](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)

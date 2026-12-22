@@ -42,7 +42,21 @@ Note that the line keeps going past the target, so creeps behind it get hit too.
 
 **Sniper - nothing new!** It uses the exact same attack class as the basic tower, just with different numbers in the config: 5 squares of range, 45 damage, every 3 seconds ([scripts/rules/game_config.gd, lines 58-62](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/scripts/rules/game_config.gd#L58-L62)). This is the payoff of giving towers attack objects instead of copying code.
 
-**Laser - a lock and a ramp.** The laser has to remember two things between steps: which creep it's on, and for how long. Every half second it hits that creep for its base damage times a multiplier: 1x for the first second, 2x for the next, up to 4x from 3 seconds on ([scripts/rules/attacks/beam_attack.gd, lines 21-40](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/scripts/rules/attacks/beam_attack.gd#L21-L40)). It only lets go when the creep dies or walks out of range, and then the ramp starts over.
+**Laser - a lock and a ramp.** The laser has to remember two things between steps: which creep it's on, and how many times it has hit it. Every half second it hits that creep for its base damage times a multiplier that goes up with each hit: 1x, 2x, 3x, then 4x from the fourth hit on ([scripts/rules/attacks/beam_attack.gd, line 35](https://github.com/mikeciav/tower-defense-poc/blob/fc8d6c65fc1e84e1991e19730d4edd7856e22939/scripts/rules/attacks/beam_attack.gd#L35)). It only lets go when the creep dies or walks out of range, and then the ramp starts over.
+
+**Freeze - a slow, not damage.** The freeze tower reuses the cannon's splash attack and bomb, with a slow attached: a fast ice ball (a quarter second in the air) that makes every creep it splashes walk 30% slower for 5 seconds. Slows don't add up. The strongest one wins, and any hit restarts the timer:
+
+```gdscript
+func apply_slow(amount: float, seconds: float) -> void:
+	slow = maxf(slow, amount)    # the strongest slow wins
+	slow_left = seconds          # any hit restarts the clock
+```
+
+([scripts/rules/creep.gd, lines 32-34](https://github.com/mikeciav/tower-defense-poc/blob/fc8d6c65fc1e84e1991e19730d4edd7856e22939/scripts/rules/creep.gd#L32-L34))
+
+Note that the slowed speed is used everywhere a creep's speed matters, including where cannon bombs aim, so bombs still land on a frozen creep.
+
+**Bank Robber - a coin per hit.** It barely scratches a creep, but every hit steals a coin. It's the basic tower's single-target attack with one extra line ([scripts/rules/attacks/single_target_attack.gd, lines 25-27](https://github.com/mikeciav/tower-defense-poc/blob/fc8d6c65fc1e84e1991e19730d4edd7856e22939/scripts/rules/attacks/single_target_attack.gd#L25-L27)). That's composition paying off again: the freeze tower and the Bank Robber are both new towers with no new attack class.
 
 Each tower's tests include one showing it beats basic towers for the same coins in its own situation: the cannon against a clump ([tests/test_cannon.gd](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/tests/test_cannon.gd#L61-L64)), the railgun down a corridor ([tests/test_railgun.gd](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/tests/test_railgun.gd#L50-L53)), the sniper 5 squares away where basic towers can't reach at all ([tests/test_sniper.gd](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/tests/test_sniper.gd#L22-L32)), and the laser against one long-lived creep ([tests/test_laser.gd](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/tests/test_laser.gd#L80-L83)).
 
@@ -74,6 +88,8 @@ Flipping the sign turns "most" into "least", so Weak is just Strong with a minus
 - **The first hit of a lock happens straight away.** The laser picks a creep and fires on the same step. That makes the ramp's timing easy to test: hits at 0, 0.5, 1.0 seconds, with multipliers 1, 1, 2, 2, 3...
 - **Don't remove items from a list while looping over it.** The railgun loops over a copy, `game.creeps.duplicate()`, because a creep killed mid-loop is removed from `game.creeps` immediately.
 - **A button group only updates on taps.** The six mode buttons share a `ButtonGroup`, so only one stays highlighted. But setting a button's state from code, as the menu does when it opens, skips the group, and a screenshot showed two modes highlighted at once. The menu now sets every button's state itself when it opens ([scripts/tower_menu.gd, line 92](https://github.com/mikeciav/tower-defense-poc/blob/49468dca4dd3f568ae158839e5adb5076ee32718/scripts/tower_menu.gd#L92)).
+- **Measure how long creeps actually stay in range.** The laser's ramp first stepped up once per *second*. Logging a real wave showed a creep walking past is only in range for about 1.7 seconds, so the laser never got past 2x. Stepping up on every *hit* fixed it. The design was right on paper and wrong in play.
+- **A tint can make one thing look like another.** Slowed creeps were first tinted blue, which turned red creeps purple - the color of tough creeps. An icy ring around them kept their own color readable.
 - **Some towers need extra numbers.** A splash radius or a line length only makes sense for one tower, so they live in a per-type `options` dictionary instead of on every level ([scripts/rules/game_config.gd, lines 46-69](https://github.com/mikeciav/tower-defense-poc/blob/f8fc4125382c15c80a61201fd04dfe3d0cf6b8d0/scripts/rules/game_config.gd#L46-L69)).
 
 ## Related

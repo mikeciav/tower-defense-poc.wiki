@@ -29,6 +29,7 @@
 
 ### Testing
 - [Headless testing](Headless-Testing)
+- [Testing tools](Testing-Tools)
 
 ### Mobile
 - [Exporting to Android](Exporting-to-Android)

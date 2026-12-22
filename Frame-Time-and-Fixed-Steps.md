@@ -51,4 +51,5 @@ Another big benefit is testing. `game.advance(60.0)` plays a full minute instant
 - [Headless testing](Headless-Testing) - tests that skip through time
 - [Tower attacks](Tower-Attacks) - the laser's ramp, counted in steps
 - [Turrets and projectiles](Turrets-and-Projectiles) - bombs counting down in steps
+- [Testing tools](Testing-Tools) - fast forward runs more steps per frame
 - [Godot docs: Idle and physics processing](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html)
